@@ -1,0 +1,16 @@
+# Optional: run the containerized analyzer as a Kubernetes Job (minikube/kind).
+# Load the image first:  minikube image load pw-analyzer:local   (or: kind load docker-image pw-analyzer:local)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pw-analyzer-check
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pw-analyzer
+          image: pw-analyzer:local
+          imagePullPolicy: IfNotPresent
+          args: ["--password", "k9#Lm2$vXq8!Rt5@"]
